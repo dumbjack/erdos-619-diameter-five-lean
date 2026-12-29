@@ -1,0 +1,70 @@
+version: v0.4
+project:
+  name: 'Erdős Problem 619: Diameter-5 Upper Bound for Triangle-Free Graphs'
+  description: Formalizes the Erdős-Gyárfás-Ruszinkó (1998) upper bound h_5(G) <=
+    (n-1)/2 for every connected triangle-free graph G on n vertices in Lean 4.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C12
+  - 05C35
+sources:
+- title: 'TODO: Verified primary paper title'
+  authors:
+  - 'TODO: Verified Author'
+  location: 'TODO: Verified journal / volume / year / DOI'
+  type: paper
+  relationship: formalizes
+  note: 'TODO: Concise summary of the formalized theorem.'
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/619.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/184cb11414bbd29143dc94887330d71879281fd4/FormalConjectures/ErdosProblems/619.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos619.erdos_619.variants.h_five_le.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/184cb11414bbd29143dc94887330d71879281fd4/FormalConjectures/ErdosProblems/619.lean
+  relationship: adapts
+  note: Adapted Erdos619.erdos_619.variants.h_five_le from upstream commit 184cb11414bbd29143dc94887330d71879281fd4.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos619.erdos_619.variants.h_five_le
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean
+    intentionally retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao (@dumbjack) directed the project, established the research selection
+    criteria and maintains the repository. Gemini Neon generated and refined the Lean
+    formalization. The proof was mechanically checked using Lean 4 and Mathlib. No
+    independent human review of the mathematical proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos619
+  statements:
+  - name: erdos_619.variants.h_five_le
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/619.lean at
+      commit 184cb11414bbd29143dc94887330d71879281fd4.
